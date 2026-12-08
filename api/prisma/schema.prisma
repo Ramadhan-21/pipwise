@@ -12,10 +12,47 @@ enum Role {
   ADMIN
 }
 
+enum Side {
+  BUY
+  SELL
+}
+
+enum OrderStatus {
+  OPEN
+  CLOSED
+}
+
 model User {
-  id       Int    @id @default(autoincrement())
-  email    String @unique
+  id       Int     @id @default(autoincrement())
+  email    String  @unique
   password String
-  role     Role   @default(TRADER)
-  balance  Float  @default(10000)
+  role     Role    @default(TRADER)
+  balance  Float   @default(10000)
+  orders   Order[]
+}
+
+model Pair {
+  id         Int     @id @default(autoincrement())
+  symbol     String  @unique
+  basePrice  Float
+  volatility Float   @default(0.0004)
+  orders     Order[]
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  userId     Int
+  pairId     Int
+  side       Side
+  lots       Float
+  leverage   Int
+  entryPrice Float
+  stopLoss   Float?
+  status     OrderStatus @default(OPEN)
+  exitPrice  Float?
+  pnl        Float?
+  openedAt   DateTime    @default(now())
+  closedAt   DateTime?
+  user       User        @relation(fields: [userId], references: [id])
+  pair       Pair        @relation(fields: [pairId], references: [id])
 }
