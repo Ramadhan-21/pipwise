@@ -1,0 +1,32 @@
+:root{--bg:#0b1220;--card:#131c2e;--line:#22304a;--text:#e6edf7;--muted:#8a99b3;--acc:#2dd4bf;--up:#34d399;--down:#f87171}
+@media(prefers-color-scheme:light){:root{--bg:#f4f7fb;--card:#fff;--line:#dbe3ef;--text:#14202f;--muted:#5d6b82}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Segoe UI,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+h1 span{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid .card{margin-top:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+input{width:100%;padding:10px;margin:6px 0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px}
+button{padding:10px 16px;border:0;border-radius:8px;background:var(--acc);color:#04201c;font-weight:600;cursor:pointer}
+button.buy{background:var(--up);opacity:.45}
+button.sell{background:var(--down);opacity:.45}
+button.on{opacity:1}
+.row{display:flex;gap:8px}.row button{flex:1}
+nav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tab{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.tab.on{background:var(--acc);color:#04201c}
+table{width:100%;border-collapse:collapse}
+td{padding:8px;border-bottom:1px solid var(--line)}
+tr.pick{cursor:pointer}tr.sel{background:var(--bg)}
+.scroll{overflow-x:auto}
+.num{font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}.err{color:var(--down)}
+.muted,.note{color:var(--muted)}.note{font-size:13px}.link{cursor:pointer}
+.pill{background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px;margin-right:8px}
+.auth{max-width:400px;margin:8vh auto}
+label{display:block;font-size:13px;color:var(--muted)}
+.review{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.score{float:right}
