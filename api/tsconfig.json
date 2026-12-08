@@ -4,11 +4,14 @@
     "target": "ES2021",
     "rootDir": "./src",
     "outDir": "./dist",
-    "types": ["node"],
+    "types": ["node", "jest"],
+    "strict": false,
+    "noImplicitAny": false,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "esModuleInterop": true,
     "strictNullChecks": false,
     "skipLibCheck": true
-  }
+  },
+  "exclude": ["node_modules", "dist", "test"]
 }
